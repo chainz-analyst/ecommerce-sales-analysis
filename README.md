@@ -58,4 +58,4 @@ Top revenue-generating states:
 4. Prioritize inventory planning for top-performing categories.
 
 ## Visualizations
-output
+[output](https://github.com/chainz-analyst/ecommerce-sales-analysis/tree/a12d4084495424d816aa27ff88dff2190650537b/output)
