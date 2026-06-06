@@ -58,3 +58,4 @@ Top revenue-generating states:
 4. Prioritize inventory planning for top-performing categories.
 
 ## Visualizations
+output
