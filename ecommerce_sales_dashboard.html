@@ -1,0 +1,194 @@
+
+<h2 class="sr-only">Amazon Sales Analysis Dashboard — Key metrics, revenue by category, state performance, and cancellation data</h2>
+<style>
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .kpi-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .kpi-value { font-size: 22px; font-weight: 500; margin: 0; }
+  .kpi-value.warn { color: var(--color-text-danger); }
+  .kpi-value.ok { color: var(--color-text-success); }
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 14px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 10px; letter-spacing: 0.03em; text-transform: uppercase; font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary); }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .chart-wrap { position: relative; width: 100%; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tab { background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 5px 14px; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); }
+  .tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); }
+  .insight { background: var(--color-background-info); border-left: 3px solid var(--color-border-info); border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 10px 14px; font-size: 13px; color: var(--color-text-primary); margin-bottom: 10px; }
+</style>
+
+<div style="padding: 1rem 0;">
+
+<div class="kpi-grid">
+  <div class="kpi"><p class="kpi-label">Total revenue</p><p class="kpi-value ok">$71.7M</p></div>
+  <div class="kpi"><p class="kpi-label">Total orders</p><p class="kpi-value">110,643</p></div>
+  <div class="kpi"><p class="kpi-label">Avg order value</p><p class="kpi-value">$647.79</p></div>
+  <div class="kpi"><p class="kpi-label">Units sold</p><p class="kpi-value">110,992</p></div>
+  <div class="kpi"><p class="kpi-label">Cancellation rate</p><p class="kpi-value warn">14.21%</p></div>
+  <div class="kpi"><p class="kpi-label">Revenue lost (cancelled)</p><p class="kpi-value warn">$6.92M</p></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Revenue by category</p>
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#5340b5;"></span>Set 49.85%</span>
+    <span><span class="legend-dot" style="background:#1d9e75;"></span>Kurta 27.10%</span>
+    <span><span class="legend-dot" style="background:#e85d24;"></span>Western Dress 14.24%</span>
+    <span><span class="legend-dot" style="background:#e2944a;"></span>Top 6.84%</span>
+    <span><span class="legend-dot" style="background:#73726c;"></span>Others 1.97%</span>
+  </div>
+  <div class="chart-wrap" style="height:220px;"><canvas id="catChart" role="img" aria-label="Horizontal bar chart showing revenue by category. Set leads at 49.85%, followed by Kurta at 27.10%, Western Dress 14.24%, Top 6.84%, and others below 2%.">Revenue by category data shown in chart.</canvas></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Top 10 states — revenue vs cancellations</p>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('rev')">Revenue</button>
+    <button class="tab" onclick="switchTab('cancel')">Cancellations</button>
+  </div>
+  <div class="chart-wrap" id="stateWrap" style="height:340px;"><canvas id="stateChart" role="img" aria-label="Horizontal bar chart of top 10 states by revenue. Maharashtra leads at 17.06%, followed by Karnataka at 13.46%.">State revenue data shown in chart.</canvas></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Monthly revenue trend</p>
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#5340b5; border-radius:50%;"></span>Monthly revenue</span>
+  </div>
+  <div class="chart-wrap" style="height:180px;"><canvas id="monthChart" role="img" aria-label="Line chart showing monthly revenue. March 2022 was minimal, April peaked at 26.2M, then declined to 24M and 21.4M in May and June.">Monthly revenue trend shown in chart.</canvas></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Order status breakdown</p>
+  <div class="legend">
+    <span><span class="legend-dot" style="background:#1d9e75;"></span>Shipped 70.3%</span>
+    <span><span class="legend-dot" style="background:#378add;"></span>Delivered 26.0%</span>
+    <span><span class="legend-dot" style="background:#e24b4a;"></span>Cancelled 16.6%</span>
+    <span><span class="legend-dot" style="background:#73726c;"></span>Other 7.1%</span>
+  </div>
+  <div class="chart-wrap" style="height:200px;"><canvas id="statusChart" role="img" aria-label="Doughnut chart of order statuses. Shipped 70.3%, Delivered 26%, Cancelled 16.6%, Other 7.1%.">Order status breakdown shown in chart.</canvas></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Key insights</p>
+  <div class="insight">📌 Revenue peaked on <strong>2022-05-04 ($1.1M)</strong> driven by the Set category — likely a successful promotion event.</div>
+  <div class="insight">⚠️ <strong>14.21% cancellation rate</strong> represents $6.92M in lost revenue. Set and Kurta have the highest cancel volumes (7,337 and 7,255 orders).</div>
+  <div class="insight">📦 <strong>Amazon fulfillment dominates</strong> at $50.6M vs Merchant at $21.1M — strong case for pushing sellers toward FBA.</div>
+  <div class="insight">📍 Top 5 states (Maharashtra, Karnataka, Telangana, UP, Tamil Nadu) account for <strong>56.2% of revenue</strong> — concentrate promotions here.</div>
+  <div class="insight">👗 <strong>Set category alone = 49.85% of revenue</strong> at an avg price of $830 — the highest-margin product line to protect and grow.</div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+const tick = isDark ? '#9c9a92' : '#73726c';
+
+new Chart(document.getElementById('catChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Set','Kurta','Western Dress','Top','Ethnic Dress','Blouse','Bottom','Saree','Dupatta'],
+    datasets: [{
+      label: 'Revenue ($)',
+      data: [35731673, 19425870, 10209590, 4904066, 732744, 418389, 135453, 114694, 915],
+      backgroundColor: ['#5340b5','#1d9e75','#e85d24','#e2944a','#378add','#d4537e','#639922','#ba7517','#888780'],
+      borderWidth: 0,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: tick, callback: v => '$' + (v/1e6).toFixed(1) + 'M' } },
+      y: { grid: { display: false }, ticks: { color: tick } }
+    }
+  }
+});
+
+const stateLabels = ['Maharashtra','Karnataka','Telangana','Uttar Pradesh','Tamil Nadu','Delhi','Kerala','West Bengal','Andhra Pradesh','Haryana'];
+const stateRev = [12224770, 9649981, 6290128, 6186656, 5954349, 3906089, 3377321, 3207213, 2882206, 2654274];
+const stateCancel = [2778, 2097, 1505, 1531, 1440, 828, 1086, 846, 815, 525];
+
+let activeTab = 'rev';
+const stateChart = new Chart(document.getElementById('stateChart'), {
+  type: 'bar',
+  data: {
+    labels: stateLabels,
+    datasets: [{
+      label: 'Revenue',
+      data: stateRev,
+      backgroundColor: '#5340b5',
+      borderWidth: 0,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: tick, callback: v => activeTab === 'rev' ? '$' + (v/1e6).toFixed(1)+'M' : v.toLocaleString() } },
+      y: { grid: { display: false }, ticks: { color: tick } }
+    }
+  }
+});
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='rev')||(i===1&&tab==='cancel')));
+  stateChart.data.datasets[0].data = tab === 'rev' ? stateRev : stateCancel;
+  stateChart.data.datasets[0].backgroundColor = tab === 'rev' ? '#5340b5' : '#e24b4a';
+  stateChart.data.datasets[0].label = tab === 'rev' ? 'Revenue' : 'Cancelled orders';
+  stateChart.update();
+}
+
+new Chart(document.getElementById('monthChart'), {
+  type: 'line',
+  data: {
+    labels: ['Mar 2022','Apr 2022','May 2022','Jun 2022'],
+    datasets: [{
+      label: 'Revenue',
+      data: [94810, 26234520, 23953534, 21390530],
+      borderColor: '#5340b5',
+      backgroundColor: isDark ? 'rgba(83,74,183,0.15)' : 'rgba(83,74,183,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: '#5340b5',
+      pointRadius: 5,
+      borderWidth: 2,
+      pointStyle: 'circle'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: tick } },
+      y: { grid: { color: grid }, ticks: { color: tick, callback: v => '$' + (v/1e6).toFixed(1)+'M' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Shipped','Delivered to buyer','Cancelled','Other'],
+    datasets: [{
+      data: [77804, 28769, 18332, 7071],
+      backgroundColor: ['#1d9e75','#378add','#e24b4a','#73726c'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
