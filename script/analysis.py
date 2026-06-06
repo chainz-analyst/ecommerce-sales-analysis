@@ -1,18 +1,12 @@
 import pandas as pd
 
-df =  pd.read_csv(r"C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\data\\Amazon Sale Report.csv"
+df =  pd.read_csv(r"C:data\\Amazon Sale Report.csv"
                   , low_memory=False)
-
-
-
-import pandas as pd
-df = pd.read_csv(r"C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\data\\Amazon Sale Report.csv"
-                 , low_memory=False)
 
 
 df.columns = df.columns.str.strip()
  # checking the structure of the dataset
-'''
+
 print("Rows and Columns:")
 print(df.shape)
 print("\\nColumn Names:")
@@ -23,10 +17,10 @@ print("\\nDuplicate Rows:")
 print(df.duplicated().sum())
 print("\\nData Types:")
 print(df.dtypes)    
-'''
+
 
 # CLEANING THE DATASET
-'''
+
 print(df[df["Amount"].isnull()][["Status", "Qty"]].head(20))
 print(df[df["Amount"].isnull()][["Status"]].value_counts())
 # We can see that all the null values in the Amount column are associated with the "Cancelled" status.
@@ -41,7 +35,7 @@ df.drop(columns=["Unnamed: 22"], inplace=True)
 
 # CONVERT DATE COLUMN TO DATETIME
 df["Date"] = pd.to_datetime(df["Date"], format="%m-%d-%Y", errors="coerce")
-'''
+
 
 # FILTERING OUT CANCELLED TRANSACTIONS
 sales_df = df[df["Status"] != "Cancelled"].copy()
@@ -254,7 +248,7 @@ plt.ylabel("Revenue ($)")
 plt.xticks(rotation=45)
 plt.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\monthly_trend.png")
+plt.savefig("C:output\\monthly_trend.png")
 
 # Visualize Top 10 States by Revenue
 plt.figure(figsize=(12, 6))
@@ -265,7 +259,7 @@ plt.ylabel("State")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\top_10_state.png")
+plt.savefig("C:output\\top_10_state.png")
 
 # Visualize Top 10 Categories by Revenue
 plt.figure(figsize=(12, 6))
@@ -276,7 +270,7 @@ plt.ylabel("Category")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\top_10_categories.png")
+plt.savefig("C:output\\top_10_categories.png")
 
 # Revenue Share
 plt.figure(figsize=(8, 8))
@@ -284,7 +278,7 @@ top_categories.plot(kind="pie", autopct="%1.1f%%", startangle=140)
 plt.title("Revenue Share by Categories")
 plt.ylabel("")
 plt.tight_layout() 
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\Revenue_share.png")
+plt.savefig("C:output\\Revenue_share.png")
 
 # Cumulative Revenue
 monthly_revenue.sort_values().cumsum().plot(kind="line", marker="o", figsize=(12, 6))
@@ -294,7 +288,7 @@ plt.ylabel("Cumulative Revenue ($)")
 plt.xticks(rotation=45)
 plt.grid(alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\cumulative_rev.png")
+plt.savefig("C:output\\cumulative_rev.png")
 
 # weekday vs weekend performance
 plt.figure(figsize=(12, 6))
@@ -305,7 +299,7 @@ plt.ylabel("Weekday")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\Weekday_rev.png")
+plt.savefig("C:output\\Weekday_rev.png")
 
 # Orders by Category
 plt.figure(figsize=(12, 6))
@@ -316,7 +310,7 @@ plt.ylabel("Category")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\Order_by_Category.png")
+plt.savefig("C:output\\Order_by_Category.png")
 
 # Orders by State
 plt.figure(figsize=(12, 6))
@@ -327,7 +321,7 @@ plt.ylabel("State")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\Order_by_state.png")
+plt.savefig("C:output\\Order_by_state.png")
 
 #cancelled orders by state
 plt.figure(figsize=(12, 6))
@@ -338,7 +332,7 @@ plt.ylabel("State")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\cancelled_order_by_state.png")
+plt.savefig("C:output\\cancelled_order_by_state.png")
 
 
 # top products by revenue
@@ -350,7 +344,7 @@ plt.ylabel("SKU")
 plt.xticks(rotation=45)
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\top_rev_by_product.png")
+plt.savefig("C:output\\top_rev_by_product.png")
 
 
 '''
@@ -363,7 +357,7 @@ plt.ylabel("Amount ($)")
 plt.xticks(rotation=45)
 plt.grid(axis="y", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\categories_by_rev.png")
+plt.savefig("C:output\\categories_by_rev.png")
 '''
 
 
@@ -375,7 +369,7 @@ plt.ylabel("Count")
 plt.xticks(rotation=45)
 plt.grid(axis="y", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\courier_status.png")
+plt.savefig("C:output\\courier_status.png")
 
 
 
@@ -388,7 +382,7 @@ plt.xlabel("Number of issues")
 plt.ylabel("State")
 plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
-plt.savefig("C:\\Users\\USER\\Desktop\\Python_clas\\ecommerce_sales_analysiss\\output\\problem_state.png")
+plt.savefig("C:problem_state.png")
 
 
 
